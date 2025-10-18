@@ -910,11 +910,18 @@ document.addEventListener('DOMContentLoaded', function() {
         if (fromDate && untilDate && currentEquipmentId) {
             // Add a small delay to avoid excessive API calls
             clearTimeout(window.availabilityTimeout);
-            window.availabilityTimeout = setTimeout(checkAvailability, 1000);
+            window.availabilityTimeout = setTimeout(() => {
+                // Use global checkAvailability if available, otherwise use local
+                if (typeof window.checkAvailability === 'function') {
+                    window.checkAvailability(currentEquipmentId);
+                } else {
+                    checkAvailabilityLocal();
+                }
+            }, 1000);
         }
     }
     
-    async function checkAvailability() {
+    async function checkAvailabilityLocal() {
         // Get equipment ID from multiple sources as backup
         const equipmentId = currentEquipmentId || document.getElementById('equipment_id').value;
         const fromDate = document.getElementById('requested_from').value;
@@ -977,6 +984,16 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     
+    // Alias for compatibility
+    const checkAvailability = () => {
+        if (typeof window.checkAvailability === 'function') {
+            window.checkAvailability(currentEquipmentId);
+        } else {
+            checkAvailabilityLocal();
+        }
+    };
+    
+    // Define displayAvailabilityResult and register it with compatibility layer
     function displayAvailabilityResult(data) {
         const statusDiv = document.getElementById('availabilityStatus');
         const conflictDiv = document.getElementById('conflictInfo');
@@ -987,6 +1004,9 @@ document.addEventListener('DOMContentLoaded', function() {
         statusDiv.innerHTML = '';
         conflictDiv.innerHTML = '';
         suggestionsDiv.innerHTML = '';
+        
+        // Show the status div
+        statusDiv.classList.remove('hidden');
         
         if (data.available) {
             // Equipment is available
@@ -1030,6 +1050,7 @@ document.addEventListener('DOMContentLoaded', function() {
             
             // Show conflict details
             if (data.conflicts && data.conflicts.length > 0) {
+                conflictDiv.classList.remove('hidden');
                 let conflictHtml = `
                     <div class="bg-red-50 border border-red-200 rounded-lg p-4">
                         <h4 class="text-sm font-medium text-red-800 mb-2">Conflicts:</h4>
@@ -1053,6 +1074,7 @@ document.addEventListener('DOMContentLoaded', function() {
             
             // Show alternative suggestions
             if (data.suggestions && data.suggestions.length > 0) {
+                suggestionsDiv.classList.remove('hidden');
                 let suggestionsHtml = `
                     <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
                         <h4 class="text-sm font-medium text-blue-800 mb-2">Available Alternatives:</h4>
@@ -1239,6 +1261,13 @@ document.addEventListener('DOMContentLoaded', function() {
         console.log('Form validation passed, submitting...');
     });
 
+    // Register page-specific implementations with compatibility layer
+    if (typeof window.registerDisplayAvailabilityResult === 'function') {
+        window.registerDisplayAvailabilityResult(displayAvailabilityResult);
+        console.log('✅ Page registered displayAvailabilityResult with compatibility layer');
+    } else {
+        console.warn('⚠️ Compatibility layer not available, displayAvailabilityResult not registered');
+    }
 
 });
 </script>

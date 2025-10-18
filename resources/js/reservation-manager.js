@@ -3,6 +3,8 @@
  * Including quick reservations, conflict checking, and reservation modals
  */
 
+import ConflictChecker from './conflict-checker.js';
+
 class ReservationManager {
     constructor() {
         this.conflictChecker = new ConflictChecker();

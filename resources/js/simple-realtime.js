@@ -371,7 +371,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Start polling
         const categoryId = new URLSearchParams(window.location.search).get('category');
-        realTime.start('/ruser/equipment/live-status', { 
+        realTime.start('/equipment/live-status', { 
             category_id: categoryId 
         });
         

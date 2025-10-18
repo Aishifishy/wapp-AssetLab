@@ -15,7 +15,9 @@ import './reservation-form';
 import './quick-reserve';
 import './calendar';
 import './simple-realtime';
+import './laboratory-realtime';
 import './common-utilities';
+import './compatibility';
 
 import Alpine from 'alpinejs';
 

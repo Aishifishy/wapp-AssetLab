@@ -92,6 +92,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Get time slots overview for specific date
         Route::get('/{laboratory}/time-slots-overview', [RuserLaboratoryController::class, 'getTimeSlotsOverview'])->name('time-slots-overview');
         
+        // Real-time updates check
+        Route::get('/check-updates', [RuserLaboratoryController::class, 'checkUpdates'])->name('check-updates');
+        
         // Laboratory Reservations
         Route::prefix('reservations')->name('reservations.')->group(function () {
             Route::get('/', [RuserLaboratoryReservationController::class, 'index'])->name('index');
@@ -178,6 +181,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Laboratory Calendar Management
         Route::prefix('comlab')->name('comlab.')->group(function () {
             Route::get('/calendar', [ComputerLabCalendarController::class, 'index'])->name('calendar');
+            Route::get('/calendar/check-updates', [ComputerLabCalendarController::class, 'checkUpdates'])->name('calendar.check-updates');
             Route::get('/schedule/create', [ComputerLabCalendarController::class, 'create'])->name('schedule.create-generic');
             Route::post('/schedule', [ComputerLabCalendarController::class, 'store'])->name('schedule.store-generic');
             Route::get('/{laboratory}/schedule/create', [ComputerLabCalendarController::class, 'create'])->name('schedule.create');

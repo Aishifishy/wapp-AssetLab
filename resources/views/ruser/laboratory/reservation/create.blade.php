@@ -90,7 +90,7 @@
                                 </svg>
                                 <div>
                                     <p class="font-medium">ITSO Facility Reservation Required</p>
-                                    <p class="text-sm">Please bring your facility reservation request form to ITSO before your reservation time. Thanks! 📝</p>
+                                    <p class="text-sm">Please bring your facility reservation request form to ITSO ASAP to confirm your reservations. Thanks! 📝</p>
                                 </div>
                             </div>
                         </div>

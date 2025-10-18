@@ -215,9 +215,8 @@ class ConflictChecker {
     }
 }
 
-// Export for use in other modules
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports = ConflictChecker;
-} else {
-    window.ConflictChecker = ConflictChecker;
-}
+// Make available globally for inline scripts
+window.ConflictChecker = ConflictChecker;
+
+// ES6 export for module system
+export default ConflictChecker;

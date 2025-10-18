@@ -357,7 +357,7 @@
 
 <script>
 // View reservation details modal functionality
-function viewReservationDetails(reservationId) {
+function viewReservationDetailsImpl(reservationId) {
     const modal = document.getElementById('viewDetailsModal');
     const modalContent = document.getElementById('modalContent');
     
@@ -370,8 +370,8 @@ function viewReservationDetails(reservationId) {
         </div>
     `;
     
-    // Fetch reservation details
-    fetch(`{{ url('admin/laboratory/reservation') }}/${reservationId}/details`)
+    // Fetch reservation details - use relative URL to avoid mixed content
+    fetch(`/admin/laboratory/reservation/${reservationId}/details`)
         .then(response => response.json())
         .then(data => {
             modalContent.innerHTML = `
@@ -559,6 +559,9 @@ function viewReservationDetails(reservationId) {
         });
 }
 
+// Don't register immediately - wait for DOMContentLoaded to ensure bundle has loaded
+// Registration will happen at the end of the DOMContentLoaded handler below
+
 function closeViewDetailsModal() {
     document.getElementById('viewDetailsModal').classList.add('hidden');
 }
@@ -715,6 +718,19 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
     });
+    
+    // Register with compatibility layer (do this INSIDE DOMContentLoaded to ensure bundle has loaded)
+    // Use a small timeout to ensure the bundle's compatibility layer has fully initialized
+    setTimeout(function() {
+        if (typeof window.registerViewReservationDetails === 'function') {
+            window.registerViewReservationDetails(viewReservationDetailsImpl);
+            console.log('✅ Page registered viewReservationDetails with compatibility layer');
+        } else {
+            // Fallback: if compatibility layer hasn't loaded yet, call directly
+            window.viewReservationDetails = viewReservationDetailsImpl;
+            console.warn('⚠️ Compatibility layer not loaded yet, using fallback assignment');
+        }
+    }, 100); // 100ms delay to ensure bundle has initialized
 });
 </script>
 
