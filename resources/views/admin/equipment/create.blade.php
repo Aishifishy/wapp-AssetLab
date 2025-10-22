@@ -71,21 +71,6 @@
                                 Barcode will be auto-generated if left empty
                             </p>
                         </div>
-
-                        <div>
-                            <label for="rfid_tag" class="block text-sm font-medium text-gray-700">RFID Tag (Legacy - Optional)</label>
-                            <input type="text" 
-                                   id="rfid_tag" 
-                                   name="rfid_tag" 
-                                   value="{{ old('rfid_tag') }}"
-                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-                                   placeholder="RFID tag number (optional)">
-                            <x-form-error field="rfid_tag" />
-                            <p class="mt-1 text-sm text-amber-600">
-                                <i class="fas fa-exclamation-triangle mr-1"></i>
-                                RFID is legacy. Barcode is recommended for cost efficiency.
-                            </p>
-                        </div>
                     </div>
 
                     <div class="space-y-6">

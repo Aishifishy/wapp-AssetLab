@@ -251,142 +251,153 @@
 </div>
 
 <!-- Onsite Borrow Modal -->
-<div id="onsiteBorrowModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full">
-    <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
-        <div class="mt-3">
-            <h3 class="text-lg font-medium leading-6 text-gray-900">Onsite Borrow & Checkout</h3>
-            <p class="text-sm text-gray-600 mt-1">Scan user and equipment details. This will either check out an approved request or create a new onsite borrow.</p>
-            <form action="{{ route('admin.equipment.borrow-requests.onsite') }}" method="POST" class="mt-4" id="onsiteBorrowForm">
-                @csrf
-                
-                <div class="space-y-4">
-                    <!-- User Selection with RFID -->
-                    <div>
-                        <label for="user_id" class="block text-sm font-medium text-gray-700">User</label>
-                        
-                        <!-- RFID Input for User -->
-                        <div class="mb-2">
-                            <div class="flex">
-                                <input type="text" 
-                                       id="user_rfid_input" 
-                                       placeholder="Scan user RFID tag here..."
-                                       class="flex-1 rounded-l-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
-                                <button type="button" 
-                                        id="scan_user_rfid" 
-                                        class="px-3 py-2 bg-blue-600 text-white rounded-r-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                                    <i class="fas fa-search"></i>
-                                </button>
-                            </div>
-                            <p class="text-xs text-gray-500 mt-1">Click in the input field and scan the user's RFID tag</p>
-                        </div>
-                        
-                        <!-- Manual User Selection -->
-                        <select name="user_id" id="user_id" required
-                                class="mt-1 block w-full px-3 py-2 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
-                            <option value="">Select User Manually</option>
-                            @foreach($users as $user)
-                                <option value="{{ $user->id }}">{{ $user->name }} - {{ $user->department }}</option>
-                            @endforeach
-                        </select>
-                        
-                        <!-- User Info Display -->
-                        <div id="user_info" class="mt-2 p-2 bg-green-50 border border-green-200 rounded hidden">
-                            <p class="text-sm text-green-800">
-                                <strong>Selected:</strong> <span id="selected_user_name"></span>
-                                <br>
-                                <strong>Department:</strong> <span id="selected_user_department"></span>
-                                <br>
-                                <strong>Role:</strong> <span id="selected_user_role"></span>
-                            </p>
-                        </div>
-                        
-                        <!-- Action Preview -->
-                        <div id="action_preview" class="mt-2 p-3 bg-blue-50 border border-blue-200 rounded hidden">
-                            <div class="flex items-center">
-                                <i class="fas fa-info-circle text-blue-600 mr-2"></i>
-                                <div>
-                                    <p class="text-sm font-medium text-blue-800" id="action_text">Scan equipment to see what action will be performed</p>
-                                    <p class="text-xs text-blue-600" id="action_detail"></p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Equipment Selection with RFID -->
-                    <div>
-                        <label for="equipment_id" class="block text-sm font-medium text-gray-700">Equipment</label>
-                        
-                        <!-- Barcode Input for Equipment -->
-                        <div class="mb-2">
-                            <div class="flex">
-                                <input type="text" 
-                                       id="equipment_barcode_input" 
-                                       placeholder="Scan equipment barcode here..."
-                                       class="flex-1 rounded-l-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
-                                <button type="button" 
-                                        id="scan_equipment_barcode" 
-                                        class="px-3 py-2 bg-green-600 text-white rounded-r-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500">
-                                    <i class="fas fa-search"></i>
-                                </button>
-                            </div>
-                            <p class="text-xs text-gray-500 mt-1">Click in the input field and scan the equipment's barcode</p>
-                        </div>
-                        
-                        <!-- Manual Equipment Selection -->
-                        <select name="equipment_id" id="equipment_id" required
-                                class="mt-1 block w-full px-3 py-2 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
-                            <option value="">Select Equipment Manually</option>
-                            @foreach($availableEquipment as $equipment)
-                                <option value="{{ $equipment->id }}">
-                                    {{ $equipment->name }} ({{ $equipment->category->name ?? 'Uncategorized' }})
-                                </option>
-                            @endforeach
-                        </select>
-                        
-                        <!-- Equipment Info Display -->
-                        <div id="equipment_info" class="mt-2 p-2 bg-blue-50 border border-blue-200 rounded hidden">
-                            <p class="text-sm text-blue-800">
-                                <strong>Selected:</strong> <span id="selected_equipment_name"></span>
-                                <br>
-                                <strong>Category:</strong> <span id="selected_equipment_category"></span>
-                                <br>
-                                <strong>Status:</strong> <span id="selected_equipment_status"></span>
-                            </p>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="purpose" class="block text-sm font-medium text-gray-700">Purpose</label>
-                        <textarea name="purpose" id="purpose" rows="3" required
-                                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-                                  placeholder="Purpose of borrowing"></textarea>
-                    </div>
-
-                    <div>
-                        <label for="requested_until" class="block text-sm font-medium text-gray-700">Return Date</label>
-                        <input type="datetime-local" 
-                               name="requested_until" 
-                               id="requested_until"
-                               required
-                               min="{{ now()->format('Y-m-d\TH:i') }}"
-                               class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
-                    </div>
-                </div>
-
-                <div class="mt-6 flex justify-end space-x-3">
-                    <button type="button" 
-                            data-action="close-modal" 
-                            data-target="onsiteBorrowModal"
-                            class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                        Cancel
-                    </button>
-                    <button type="submit" 
-                            class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                        Process Borrow/Checkout
-                    </button>
-                </div>
-            </form>
+<div id="onsiteBorrowModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full z-50">
+    <div class="relative top-20 mx-auto p-5 border w-full max-w-2xl shadow-lg rounded-md bg-white">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-medium text-gray-900">Onsite Borrow & Checkout</h3>
+            <button type="button" 
+                    data-action="close-modal" 
+                    data-target="onsiteBorrowModal"
+                    class="text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times text-xl"></i>
+            </button>
         </div>
+        
+        <p class="text-sm text-gray-600 mb-6">Scan or manually select user and equipment. This will check out an approved request or create a new onsite borrow.</p>
+        
+        <form action="{{ route('admin.equipment.borrow-requests.onsite') }}" method="POST" id="onsiteBorrowForm">
+            @csrf
+            
+            <div class="space-y-5">
+                <!-- User Selection -->
+                <div class="border border-gray-200 rounded-md p-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-3">User</label>
+                    
+                    <!-- RFID Scan -->
+                    <div class="mb-3">
+                        <div class="flex gap-2">
+                            <input type="text" 
+                                   id="user_rfid_input" 
+                                   placeholder="Scan RFID tag..."
+                                   class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-sm">
+                            <button type="button" 
+                                    id="scan_user_rfid" 
+                                    class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 text-sm">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Scan user's RFID tag</p>
+                    </div>
+                    
+                    <div class="text-center text-xs text-gray-400 my-2">OR</div>
+                    
+                    <!-- Manual Selection -->
+                    <select name="user_id" id="user_id" required
+                            class="block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-sm">
+                        <option value="">Select User</option>
+                        @foreach($users as $user)
+                            <option value="{{ $user->id }}">{{ $user->name }} - {{ $user->department }}</option>
+                        @endforeach
+                    </select>
+                    
+                    <!-- User Info -->
+                    <div id="user_info" class="mt-3 p-3 bg-green-50 border border-green-200 rounded-md hidden">
+                        <p class="text-sm text-green-800">
+                            <strong>Selected:</strong> <span id="selected_user_name"></span><br>
+                            <strong>Department:</strong> <span id="selected_user_department"></span><br>
+                            <strong>Role:</strong> <span id="selected_user_role"></span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Equipment Selection -->
+                <div class="border border-gray-200 rounded-md p-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-3">Equipment</label>
+                    
+                    <!-- Barcode Scan -->
+                    <div class="mb-3">
+                        <div class="flex gap-2">
+                            <input type="text" 
+                                   id="equipment_barcode_input" 
+                                   placeholder="Scan barcode..."
+                                   class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-sm">
+                            <button type="button" 
+                                    id="scan_equipment_barcode" 
+                                    class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 text-sm">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Scan equipment's barcode</p>
+                    </div>
+                    
+                    <div class="text-center text-xs text-gray-400 my-2">OR</div>
+                    
+                    <!-- Manual Selection -->
+                    <select name="equipment_id" id="equipment_id" required
+                            class="block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-sm">
+                        <option value="">Select Equipment</option>
+                        @foreach($availableEquipment as $equipment)
+                            <option value="{{ $equipment->id }}">
+                                {{ $equipment->name }} ({{ $equipment->category->name ?? 'Uncategorized' }})
+                            </option>
+                        @endforeach
+                    </select>
+                    
+                    <!-- Equipment Info -->
+                    <div id="equipment_info" class="mt-3 p-3 bg-blue-50 border border-blue-200 rounded-md hidden">
+                        <p class="text-sm text-blue-800">
+                            <strong>Selected:</strong> <span id="selected_equipment_name"></span><br>
+                            <strong>Category:</strong> <span id="selected_equipment_category"></span><br>
+                            <strong>Status:</strong> <span id="selected_equipment_status"></span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Preview -->
+                <div id="action_preview" class="p-3 bg-blue-50 border border-blue-200 rounded-md hidden">
+                    <div class="flex items-start">
+                        <i class="fas fa-info-circle text-blue-600 mt-0.5 mr-2"></i>
+                        <div class="text-sm">
+                            <p class="font-medium text-blue-800" id="action_text"></p>
+                            <p class="text-xs text-blue-600 mt-1" id="action_detail"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Purpose -->
+                <div>
+                    <label for="purpose" class="block text-sm font-medium text-gray-700 mb-2">Purpose</label>
+                    <textarea name="purpose" id="purpose" rows="3" required
+                              class="block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-sm"
+                              placeholder="Enter purpose of borrowing"></textarea>
+                </div>
+
+                <!-- Return Date -->
+                <div>
+                    <label for="requested_until" class="block text-sm font-medium text-gray-700 mb-2">Return Date & Time</label>
+                    <input type="datetime-local" 
+                           name="requested_until" 
+                           id="requested_until"
+                           required
+                           min="{{ now()->format('Y-m-d\TH:i') }}"
+                           class="block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-sm">
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="mt-6 flex justify-end gap-3 pt-4 border-t">
+                <button type="button" 
+                        data-action="close-modal" 
+                        data-target="onsiteBorrowModal"
+                        class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">
+                    Cancel
+                </button>
+                <button type="submit" 
+                        class="px-4 py-2 bg-blue-600 text-white rounded-md text-sm font-medium hover:bg-blue-700">
+                    <i class="fas fa-check mr-2"></i>Process Checkout
+                </button>
+            </div>
+        </form>
     </div>
 </div>
 

@@ -15,8 +15,10 @@ use App\Services\ScheduleOverrideService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 use Carbon\Carbon;
 use App\Mail\ScheduleOverrideNotification;
+use App\Mail\LaboratoryReservationStatusChanged;
 
 
 class LaboratoryController extends Controller
@@ -182,6 +184,15 @@ class LaboratoryController extends Controller
             'approved_by' => auth('admin')->id()
         ]);
 
+        // Send email notification to user
+        try {
+            Mail::to($reservation->user->email)->send(
+                new LaboratoryReservationStatusChanged($reservation, $previousStatus)
+            );
+        } catch (\Exception $e) {
+            Log::error('Failed to send laboratory reservation approval email: ' . $e->getMessage());
+        }
+
         return redirect()->back()->with('success', 'Reservation request approved successfully.');
     }
 
@@ -207,6 +218,15 @@ class LaboratoryController extends Controller
             'rejected_at' => now(),
             'rejected_by' => auth('admin')->id()
         ]);
+
+        // Send email notification to user
+        try {
+            Mail::to($reservation->user->email)->send(
+                new LaboratoryReservationStatusChanged($reservation, $previousStatus)
+            );
+        } catch (\Exception $e) {
+            Log::error('Failed to send laboratory reservation rejection email: ' . $e->getMessage());
+        }
 
         return redirect()->back()->with('success', 'Reservation request rejected.');
     }

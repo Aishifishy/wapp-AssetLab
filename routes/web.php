@@ -64,6 +64,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Profile Routes
     Route::get('/profile', [ProfileController::class, 'edit'])->name('ruser.profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('ruser.profile.update');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('ruser.password.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('ruser.profile.destroy');
 
     // Equipment Borrowing Routes

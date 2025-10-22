@@ -402,7 +402,7 @@
     </div>
 
     <!-- System Health -->
-    <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+    <!-- <div class="bg-white rounded-lg shadow-sm overflow-hidden">
         <div class="px-6 py-4 border-b border-gray-200">
             <h2 class="text-lg font-medium text-gray-900 flex items-center">
                 <i class="fas fa-heartbeat mr-2 text-red-600"></i>System Health
@@ -444,7 +444,7 @@
             </div>
         </div>
     </div>
-</div>
+</div> -->
 @endsection
 
 @push('scripts')

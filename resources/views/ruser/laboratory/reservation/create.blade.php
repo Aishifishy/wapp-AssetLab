@@ -201,7 +201,7 @@
                             <x-form-error field="section" />
                         </div>
                         
-                        <div class="form-full-width">
+                        <!-- <div class="form-full-width">
                             <div class="form-group">
                                 <div class="flex items-center">
                                     <input type="checkbox" name="is_recurring" id="is_recurring" value="1"
@@ -242,7 +242,7 @@
                             </div>
                             </div>
                         </div>
-                    </div>
+                    </div> -->
 
                     <!-- Always show schedule section if current term exists -->
                     @if($currentTerm)

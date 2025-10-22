@@ -48,13 +48,13 @@
         </div>
         <div class="info-item">
             <span class="info-label">Date:</span>
-            <span class="info-value">{{ \Carbon\Carbon::parse($reservation->start_datetime)->format('F j, Y') }}</span>
+            <span class="info-value">{{ $reservation->reservation_date->format('F j, Y') }}</span>
         </div>
         <div class="info-item">
             <span class="info-label">Time:</span>
             <span class="info-value">
-                {{ \Carbon\Carbon::parse($reservation->start_datetime)->format('g:i A') }} - 
-                {{ \Carbon\Carbon::parse($reservation->end_datetime)->format('g:i A') }}
+                {{ \Carbon\Carbon::parse($reservation->start_time)->format('g:i A') }} - 
+                {{ \Carbon\Carbon::parse($reservation->end_time)->format('g:i A') }}
             </span>
         </div>
         <div class="info-item">
@@ -84,10 +84,8 @@
             <strong>🎉 Your laboratory session is confirmed!</strong>
             <ul style="margin: 10px 0; padding-left: 20px;">
                 <li><strong>Laboratory:</strong> {{ $laboratory->name }}</li>
-                <li><strong>Date & Time:</strong> {{ \Carbon\Carbon::parse($reservation->start_datetime)->format('F j, Y \a\t g:i A') }} - {{ \Carbon\Carbon::parse($reservation->end_datetime)->format('g:i A') }}</li>
-                @if($laboratory->location)
-                <li><strong>Location:</strong> {{ $laboratory->location }}</li>
-                @endif
+                <li><strong>Date & Time:</strong> {{ $reservation->reservation_date->format('F j, Y') }} at {{ \Carbon\Carbon::parse($reservation->start_time)->format('g:i A') }} - {{ \Carbon\Carbon::parse($reservation->end_time)->format('g:i A') }}</li>
+                <li><strong>Location:</strong> {{ $laboratory->building }}, Room {{ $laboratory->room_number }}</li>
                 <li><strong>Capacity:</strong> {{ $laboratory->capacity }} students</li>
             </ul>
         </div>
@@ -138,10 +136,10 @@
             <br>Thank you for using the laboratory facilities responsibly. We hope your session was productive!
         </div>
 
-        @if($reservation->completion_notes)
+        @if($reservation->admin_notes)
         <p><strong>Session Notes:</strong></p>
         <div class="info-card">
-            <p>{{ $reservation->completion_notes }}</p>
+            <p>{{ $reservation->admin_notes }}</p>
         </div>
         @endif
 
@@ -157,16 +155,28 @@
             <span class="info-label">Purpose:</span>
             <span class="info-value">{{ $reservation->purpose }}</span>
         </div>
-        @if($reservation->expected_participants)
+        @if($reservation->num_students)
         <div class="info-item">
-            <span class="info-label">Expected Participants:</span>
-            <span class="info-value">{{ $reservation->expected_participants }}</span>
+            <span class="info-label">Number of Students:</span>
+            <span class="info-value">{{ $reservation->num_students }}</span>
         </div>
         @endif
-        @if($reservation->special_requirements)
+        @if($reservation->course_code)
         <div class="info-item">
-            <span class="info-label">Special Requirements:</span>
-            <span class="info-value">{{ $reservation->special_requirements }}</span>
+            <span class="info-label">Course Code:</span>
+            <span class="info-value">{{ $reservation->course_code }}</span>
+        </div>
+        @endif
+        @if($reservation->subject)
+        <div class="info-item">
+            <span class="info-label">Subject:</span>
+            <span class="info-value">{{ $reservation->subject }}</span>
+        </div>
+        @endif
+        @if($reservation->section)
+        <div class="info-item">
+            <span class="info-label">Section:</span>
+            <span class="info-value">{{ $reservation->section }}</span>
         </div>
         @endif
         <div class="info-item">
