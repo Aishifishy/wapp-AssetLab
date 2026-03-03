@@ -241,12 +241,12 @@
                                 <x-form-error field="end_date" />
                             </div>
                             </div>
-                        </div>
-                    </div> -->
+                        </div>-->
+                    </div>
 
                     <!-- Always show schedule section if current term exists -->
                     @if($currentTerm)
-                        <div class="mt-8" id="schedule-section">
+                        <div class="mt-8 w-full" id="schedule-section">
                             <h3 class="text-base font-medium text-gray-800 mb-2 flex items-center">
                                 <svg class="w-5 h-5 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -300,16 +300,17 @@
                         </div>
                     @endif
 
-                    <div class="mt-8 flex justify-end space-x-4">
+                    <!-- Form Action Buttons -->
+                    <div class="mt-8 w-full h-10 flex justify-end space-x-4-10-0">
                         <a href="{{ route('ruser.laboratory.index') }}" 
-                           class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-4 py-2 rounded-md text-sm font-medium transition-colors flex items-center">
+                           class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
                             <svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                             </svg>
                             Cancel
                         </a>
                         <button type="submit" 
-                                class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors flex items-center">
+                                class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
                             <svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                             </svg>

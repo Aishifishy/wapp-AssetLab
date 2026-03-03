@@ -211,9 +211,9 @@
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                                     @if($request->status === 'pending')
-                                        <button onclick="previewConflicts({{ $request->id }})" class="text-yellow-600 hover:text-yellow-900 mr-3 text-xs">
+                                        <!-- <button onclick="previewConflicts({{ $request->id }})" class="text-yellow-600 hover:text-yellow-900 mr-3 text-xs">
                                             <i class="fas fa-eye mr-1"></i>Preview
-                                        </button>
+                                        </button> -->
                                         <form action="{{ route('admin.equipment.approve-request', $request) }}" method="POST" class="inline">
                                             @csrf
                                             <button type="submit" class="text-green-600 hover:text-green-900 mr-3">Approve</button>

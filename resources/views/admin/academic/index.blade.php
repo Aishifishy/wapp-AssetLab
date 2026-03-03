@@ -189,81 +189,6 @@
 @endpush
 
 @section('content')
-<div class="p-6">
-    <div class="flex justify-between items-center mb-6">
-        <h1 class="text-2xl font-semibold text-gray-800">Calendar</h1>
-        <div class="flex space-x-3">
-            <form action="{{ route('admin.academic.set-current-by-date') }}" method="POST" class="inline">
-                @csrf
-                <button type="submit" 
-                        class="inline-flex items-center px-4 py-2 bg-green-500 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-green-600 active:bg-green-700 focus:outline-none focus:border-green-700 focus:ring ring-green-300 disabled:opacity-25 transition">
-                    <i class="fas fa-magic mr-2"></i> Auto-Set Current
-                </button>
-            </form>
-            <a href="{{ route('admin.academic.create') }}" 
-               class="inline-flex items-center px-4 py-2 bg-blue-500 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-600 active:bg-blue-700 focus:outline-none focus:border-blue-700 focus:ring ring-blue-300 disabled:opacity-25 transition">
-                <i class="fas fa-plus mr-2"></i> Add New Academic Year
-            </a>
-        </div>
-    </div>    <!-- Flash Messages -->
-    <x-flash-messages />
-
-    <!-- Information about automatic term creation -->
-    <!-- <div class="mb-6 bg-blue-50 border-l-4 border-blue-400 p-4 rounded-md">
-        <div class="flex">
-            <div class="flex-shrink-0">
-                <i class="fas fa-info-circle text-blue-400"></i>
-            </div>
-            <div class="ml-3">
-                <p class="text-sm text-blue-700">
-                    <strong>Note:</strong> Academic years automatically include three terms (First Term, Second Term, Third Term). 
-                    You can edit the dates and details of each term using the "Edit" buttons below.
-                </p>
-            </div>
-        </div>
-    </div> -->
-
-    <!-- Academic Year Selection -->
-    <div class="mb-6 bg-white rounded-lg shadow">
-        <div class="px-6 py-4 border-b border-gray-200">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center">
-                    <i class="fas fa-graduation-cap text-gray-500 mr-3"></i>
-                    <h3 class="text-lg font-medium text-gray-900">Academic Year Management</h3>
-                </div>
-                <div class="flex items-center space-x-3">
-                    <select id="academicYearSelect" class="form-select rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
-                        <option value="">Select Academic Year</option>
-                        @foreach($academicYears as $year)
-                            <option value="{{ $year->id }}" 
-                                    data-current="{{ $year->terms->contains('is_current', true) ? 'true' : 'false' }}"
-                                    {{ $year->terms->contains('is_current', true) ? 'selected' : '' }}>
-                                {{ $year->name }} ({{ $year->start_date->format('M Y') }} - {{ $year->end_date->format('M Y') }})
-                                @if($year->terms->contains('is_current', true)) - Current @endif
-                            </option>
-                        @endforeach
-                    </select>
-                    <button id="editYearBtn" class="inline-flex items-center px-3 py-2 border border-gray-300 shadow-sm text-sm leading-4 font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
-                        <i class="fas fa-edit mr-2"></i> Edit Year
-                    </button>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Academic Terms for Selected Year -->
-        <div id="academicTermsSection" class="hidden">
-            <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
-                <h4 class="text-md font-medium text-gray-700 flex items-center">
-                    <i class="fas fa-calendar-check mr-2"></i>
-                    Academic Terms for <span id="selectedYearName" class="font-semibold ml-1"></span>
-                </h4>
-            </div>
-            <div id="academicTermsList" class="p-6">
-                <!-- Terms will be populated by JavaScript -->
-            </div>
-        </div>
-    </div>
-
     <!-- Calendar View -->
     <div class="bg-white rounded-lg shadow">
         <div class="px-6 py-4 border-b border-gray-200">
@@ -435,7 +360,82 @@
             </div>
         </div>
     </div>
+    <div class="p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-semibold text-gray-800">Calendar</h1>
+        <div class="flex space-x-3">
+            <!-- <form action="{{ route('admin.academic.set-current-by-date') }}" method="POST" class="inline">
+                @csrf
+                <button type="submit" 
+                        class="inline-flex items-center px-4 py-2 bg-green-500 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-green-600 active:bg-green-700 focus:outline-none focus:border-green-700 focus:ring ring-green-300 disabled:opacity-25 transition">
+                    <i class="fas fa-magic mr-2"></i> Auto-Set Current
+                </button>
+            </form> -->
+            <a href="{{ route('admin.academic.create') }}" 
+               class="inline-flex items-center px-4 py-2 bg-blue-500 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-600 active:bg-blue-700 focus:outline-none focus:border-blue-700 focus:ring ring-blue-300 disabled:opacity-25 transition">
+                <i class="fas fa-plus mr-2"></i> Add New Academic Year
+            </a>
+        </div>
+    </div>    <!-- Flash Messages -->
+    <x-flash-messages />
+
+    <!-- Information about automatic term creation -->
+    <!-- <div class="mb-6 bg-blue-50 border-l-4 border-blue-400 p-4 rounded-md">
+        <div class="flex">
+            <div class="flex-shrink-0">
+                <i class="fas fa-info-circle text-blue-400"></i>
+            </div>
+            <div class="ml-3">
+                <p class="text-sm text-blue-700">
+                    <strong>Note:</strong> Academic years automatically include three terms (First Term, Second Term, Third Term). 
+                    You can edit the dates and details of each term using the "Edit" buttons below.
+                </p>
+            </div>
+        </div>
+    </div> -->
+
+    <!-- Academic Year Selection -->
+    <div class="mb-6 bg-white rounded-lg shadow">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <i class="fas fa-graduation-cap text-gray-500 mr-3"></i>
+                    <h3 class="text-lg font-medium text-gray-900">Academic Year Management</h3>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <select id="academicYearSelect" class="form-select rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        <option value="">Select Academic Year</option>
+                        @foreach($academicYears as $year)
+                            <option value="{{ $year->id }}" 
+                                    data-current="{{ $year->terms->contains('is_current', true) ? 'true' : 'false' }}"
+                                    {{ $year->terms->contains('is_current', true) ? 'selected' : '' }}>
+                                {{ $year->name }} ({{ $year->start_date->format('M Y') }} - {{ $year->end_date->format('M Y') }})
+                                @if($year->terms->contains('is_current', true)) - Current @endif
+                            </option>
+                        @endforeach
+                    </select>
+                    <button id="editYearBtn" class="inline-flex items-center px-3 py-2 border border-gray-300 shadow-sm text-sm leading-4 font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        <i class="fas fa-edit mr-2"></i> Edit Year
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Academic Terms for Selected Year -->
+        <div id="academicTermsSection" class="hidden">
+            <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+                <h4 class="text-md font-medium text-gray-700 flex items-center">
+                    <i class="fas fa-calendar-check mr-2"></i>
+                    Academic Terms for <span id="selectedYearName" class="font-semibold ml-1"></span>
+                </h4>
+            </div>
+            <div id="academicTermsList" class="p-6">
+                <!-- Terms will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
 </div>
+
 @endsection
 
 @push('scripts')

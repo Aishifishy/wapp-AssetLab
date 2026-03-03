@@ -101,7 +101,7 @@
                     @if($admin->id !== auth()->guard('admin')->id())
                     <div class="space-y-3">
                         <a href="{{ route('admin.super-admin.admins.edit', $admin) }}" 
-                           class="w-full inline-flex items-center justify-center px-4 py-2 bg-yellow-600 hover:bg-yellow-700 text-white text-sm font-medium rounded-md transition duration-150 ease-in-out">
+                           class="inline-flex items-center justify-center px-4 py-2 bg-yellow-600 hover:bg-yellow-700 text-white text-sm font-medium rounded-md transition duration-150 ease-in-out">
                             <i class="fas fa-edit mr-2"></i>Edit Admin
                         </a>
                         @if(!($admin->isSuperAdmin() && \App\Models\Radmin::where('is_super_admin', true)->count() <= 1))
@@ -109,7 +109,7 @@
                             @csrf
                             @method('DELETE')
                             <button type="button" 
-                                    class="w-full inline-flex items-center justify-center px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-md transition duration-150 ease-in-out" 
+                                    class="inline-flex items-center justify-center px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-md transition duration-150 ease-in-out" 
                                     onclick="confirmDelete('{{ $admin->name }}', this.form)">
                                 <i class="fas fa-trash mr-2"></i>Delete Admin
                             </button>
