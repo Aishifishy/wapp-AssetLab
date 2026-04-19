@@ -32,32 +32,5 @@ class SuperAdminSeeder extends Seeder
         } else {
             $this->command->info('Super admin already exists.');
         }
-        
-        // Create additional test admins if they don't exist
-        $equipmentAdmin = Radmin::where('email', 'equipment@assetlab.com')->first();
-        if (!$equipmentAdmin) {
-            Radmin::create([
-                'name' => 'Equipment Administrator',
-                'email' => 'equipment@resourease.com',
-                'password' => Hash::make('password123'),
-                'role' => 'equipment_admin',
-                'is_super_admin' => false,
-            ]);
-            
-            $this->command->info('Equipment admin created successfully!');
-        }
-        
-        $maintenanceAdmin = Radmin::where('email', 'maintenance@resourease.com')->first();
-        if (!$maintenanceAdmin) {
-            Radmin::create([
-                'name' => 'Maintenance Administrator',
-                'email' => 'maintenance@resourease.com',
-                'password' => Hash::make('password123'),
-                'role' => 'maintenance_admin',
-                'is_super_admin' => false,
-            ]);
-            
-            $this->command->info('Maintenance admin created successfully!');
-        }
     }
 }
