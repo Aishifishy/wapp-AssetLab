@@ -11,9 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('laboratory_reservations', function (Blueprint $table) {
-            $table->renameColumn('form_image', 'form_image_path');
-        });
+        if (Schema::hasColumn('laboratory_reservations', 'form_image') && !Schema::hasColumn('laboratory_reservations', 'form_image_path')) {
+            Schema::table('laboratory_reservations', function (Blueprint $table) {
+                $table->renameColumn('form_image', 'form_image_path');
+            });
+        }
     }
 
     /**
@@ -21,8 +23,10 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('laboratory_reservations', function (Blueprint $table) {
-            $table->renameColumn('form_image_path', 'form_image');
-        });
+        if (Schema::hasColumn('laboratory_reservations', 'form_image_path') && !Schema::hasColumn('laboratory_reservations', 'form_image')) {
+            Schema::table('laboratory_reservations', function (Blueprint $table) {
+                $table->renameColumn('form_image_path', 'form_image');
+            });
+        }
     }
 };

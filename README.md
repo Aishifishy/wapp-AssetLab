@@ -100,30 +100,23 @@ Ensure you have the following installed:
 - Composer
 - Node.js 18+ and npm
 - SQLite (or MySQL/PostgreSQL)
-- Git
 
 ### Quick Start
 
-```bash
-# Clone the repository
-git clone https://github.com/Aishifishy/wapp-AssetLab.git
-cd wapp-AssetLab
+1. Extract the provided project folder to your web root (e.g., `C:\xampp\htdocs\wapp-AssetLab`)
+2. Open terminal in the project folder and run:
 
-# Install dependencies
+```bash
 composer install
 npm install
 
-# Environment setup
 cp .env.example .env
 php artisan key:generate
 
-# Database setup
 php artisan migrate --seed
 
-# Build assets
 npm run build
 
-# Start development server
 php artisan serve
 ```
 
@@ -133,9 +126,11 @@ Visit `http://localhost:8000` to access AssetLab.
 
 ### 1. Clone and Install Dependencies
 
-```bash
-git clone https://github.com/Aishifishy/wapp-AssetLab.git
-cd wapp-AssetLab
+### 1. Extract Project and Install Dependencies
+
+Extract the provided project folder to your designated location (e.g., `C:\xampp\htdocs\wapp-AssetLab`), then open a terminal in that folder:
+
+```powershell
 composer install
 npm install
 ```
@@ -151,14 +146,25 @@ Edit the `.env` file with your configuration:
 ```env
 APP_NAME=AssetLab
 APP_ENV=local
-APP_KEY=base64:your-app-key-here
 APP_DEBUG=true
+APP_KEY=base64:your-app-key-here
 APP_TIMEZONE=Asia/Manila
 APP_URL=http://localhost:8000
 
 DB_CONNECTION=sqlite
 DB_DATABASE=database/database.sqlite
 
+SESSION_DRIVER=database
+QUEUE_CONNECTION=database
+CACHE_STORE=database
+
+MAIL_MAILER=log
+MAIL_FROM_ADDRESS=hello@example.com
+MAIL_FROM_NAME="${APP_NAME}"
+```
+
+**For production SMTP setup:**
+```env
 MAIL_MAILER=smtp
 MAIL_HOST=smtp.gmail.com
 MAIL_PORT=587
@@ -185,32 +191,19 @@ For Gmail SMTP (recommended for development):
 2. Generate an App Password
 3. Use the App Password in your `.env` file
 
-### File Storage
 
-Configure storage for uploads:
-
-```bash
-php artisan storage:link
-```
 
 ## 💾 Database Setup
 
 ### Run Migrations and Seeders
 
-```bash
-# Run migrations
-php artisan migrate
-
-# Seed with sample data (includes admin accounts and academic data)
-php artisan db:seed
-```
+Migrations and seeding are run automatically with `php artisan migrate --seed`.
 
 ### Sample Data Includes:
-- **Academic years and terms** (2023-2024 academic year with terms)
-- **Computer laboratories** (3 sample labs: CL-101, CL-102, CL-201)
-- **Laboratory schedules** (Sample CS courses with schedules)
-- **Admin accounts** (Super admin, regular admin, specialized role admins)
-- **User factories** (For generating test users via factories)
+- **Academic years and terms** 
+- **Computer laboratories** with schedules
+- **Super admin account** (auto-created by seeder)
+- **Test users** (factory-generated)
 
 ## 📱 Usage
 
@@ -351,11 +344,6 @@ We welcome contributions to AssetLab! Here's how you can help:
 - 🧪 Test coverage expansion
 - 🌐 Localization support
 
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
 
 <p align="center">
   <strong>Developed for National University - Laguna</strong><br>

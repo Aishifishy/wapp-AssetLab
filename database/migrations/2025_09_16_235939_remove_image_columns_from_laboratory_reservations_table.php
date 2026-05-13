@@ -11,13 +11,27 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('laboratory_reservations', function (Blueprint $table) {
-            $table->dropColumn(['form_image_path', 'form_image_thumbnail_path']);
-        });
-        
-        Schema::table('computer_laboratories', function (Blueprint $table) {
-            $table->dropColumn('requires_image');
-        });
+        $reservationColumns = [];
+
+        if (Schema::hasColumn('laboratory_reservations', 'form_image_path')) {
+            $reservationColumns[] = 'form_image_path';
+        }
+
+        if (Schema::hasColumn('laboratory_reservations', 'form_image_thumbnail_path')) {
+            $reservationColumns[] = 'form_image_thumbnail_path';
+        }
+
+        if (!empty($reservationColumns)) {
+            Schema::table('laboratory_reservations', function (Blueprint $table) use ($reservationColumns) {
+                $table->dropColumn($reservationColumns);
+            });
+        }
+
+        if (Schema::hasColumn('computer_laboratories', 'requires_image')) {
+            Schema::table('computer_laboratories', function (Blueprint $table) {
+                $table->dropColumn('requires_image');
+            });
+        }
     }
 
     /**
@@ -25,13 +39,22 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('laboratory_reservations', function (Blueprint $table) {
-            $table->string('form_image_path')->nullable();
-            $table->string('form_image_thumbnail_path')->nullable();
-        });
-        
-        Schema::table('computer_laboratories', function (Blueprint $table) {
-            $table->boolean('requires_image')->default(false);
-        });
+        if (!Schema::hasColumn('laboratory_reservations', 'form_image_path')) {
+            Schema::table('laboratory_reservations', function (Blueprint $table) {
+                $table->string('form_image_path')->nullable();
+            });
+        }
+
+        if (!Schema::hasColumn('laboratory_reservations', 'form_image_thumbnail_path')) {
+            Schema::table('laboratory_reservations', function (Blueprint $table) {
+                $table->string('form_image_thumbnail_path')->nullable();
+            });
+        }
+
+        if (!Schema::hasColumn('computer_laboratories', 'requires_image')) {
+            Schema::table('computer_laboratories', function (Blueprint $table) {
+                $table->boolean('requires_image')->default(false);
+            });
+        }
     }
 };
