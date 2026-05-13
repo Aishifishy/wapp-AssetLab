@@ -248,7 +248,7 @@
             <div class="p-4">
             <!-- Page Title -->
             <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
-                <h1 class="h2 mb-2 mb-md-0">@yield('page-title', 'Dashboard')</h1>
+                <h1 class="h2 mb-2 mb-md-0">@yield('page-title', 'Admin Workspace')</h1>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb mb-0">
                         <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Home</a></li>

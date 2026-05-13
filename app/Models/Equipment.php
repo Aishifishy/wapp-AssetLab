@@ -10,6 +10,10 @@ class Equipment extends Model
 {
     use HasFactory, Filterable;
 
+    const ID_TYPE_RFID = 'rfid';
+    const ID_TYPE_BARCODE = 'barcode';
+    const ID_TYPE_QR_CODE = 'qr_code';
+
     protected $fillable = [
         'name',
         'description',
